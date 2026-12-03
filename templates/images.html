@@ -156,7 +156,7 @@
         Soyons nombreux à utiliser ce site, pour contraindre les fabriquants à se soucier de notre environnement. <br>
         Partagez Massivement ! pour préserver notre environnement.
       </p>
-      <p><a href="/don" id="donateLink">💚 Soutenir ce projet (don)</a></p>
+      <p><a href="/don" id="donateLink">💚 Soutenir ce projet (don)</a><br><span id="donateNote">Vos dons financent les serveurs et la base de données qui permettront au site de grandir (comptes, sauvegardes, nouvelles fonctions).</span></p>
     </small>
     <p class="lien-contact" style="margin:12px 0 0;font-size:0.9em">✉️ Contact : <a href="mailto:joel.achatecor@gmail.com">joel.achatecor@gmail.com</a></p>
     <p class="lien-pamphlet" style="margin:12px 0 0;font-size:0.9em"><a href="{{ url_for('static', filename='pamphlet/achat-eco-responsable.pdf') }}" target="_blank" rel="noopener">📄 Voir le dépliant du projet (PDF)</a></p>
@@ -199,7 +199,7 @@
       set('noDescError', tr.images.noDescErrorHtml, true);
       set('noKeyError', tr.images.noKeyErrorHtml, true);
       set('footerMission', tr.common.footerMissionHtml, true);
-      set('donateLink', tr.common.donateLink);
+      set('donateLink', tr.common.donateLink); set('donateNote', tr.common.donateNote);
     }
     buildEcoLangSwitcher(applyImagesLang);
   </script>

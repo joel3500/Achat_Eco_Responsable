@@ -9,6 +9,7 @@ const ECO_TRANSLATIONS = {
     common: {
       notice: "💻 Ce site fonctionne beaucoup mieux sur un ordinateur ou une tablette (plus facile pour copier-coller les URLs) que sur un téléphone. L'utilisation mobile n'est pas encore optimisée, désolé pour l'inconvénient.",
       donateLink: "💚 Soutenir ce projet (don)",
+      donateNote: "Vos dons financent les serveurs et la base de données qui permettront au site de grandir (comptes, sauvegardes, nouvelles fonctions).",
       linkHome: "← Retour à la page de l'Achat Eco-Responsable",
       linkImages: "← j'ai une image dont je cherche les points de vente en ligne",
       linkExemples: "← je ne sais pas quel genre d'articles je peux comparer ici (voir des exemples)",
@@ -110,6 +111,7 @@ const ECO_TRANSLATIONS = {
     common: {
       notice: "💻 This site works much better on a computer or tablet (easier to copy-paste URLs) than on a phone. Mobile use isn't optimized yet, sorry for the inconvenience.",
       donateLink: "💚 Support this project (donate)",
+      donateNote: "Your donations fund the servers and the database that will let the site grow (accounts, saved data, new features).",
       linkHome: "← Back to the Achat Eco-Responsable homepage",
       linkImages: "← I have an image and I'm looking for where to buy it online",
       linkExemples: "← I don't know what kind of items I can compare here (see examples)",
@@ -208,6 +210,7 @@ const ECO_TRANSLATIONS = {
     common: {
       notice: "💻 Este sitio funciona mucho mejor en una computadora o tableta (más fácil para copiar y pegar las URLs) que en un teléfono. El uso móvil todavía no está optimizado, disculpa las molestias.",
       donateLink: "💚 Apoyar este proyecto (donar)",
+      donateNote: "Tus donaciones financian los servidores y la base de datos que permitirán que el sitio crezca (cuentas, datos guardados, nuevas funciones).",
       linkHome: "← Volver a la página de Achat Eco-Responsable",
       linkImages: "← Tengo una imagen y busco dónde comprarlo en línea",
       linkExemples: "← No sé qué tipo de artículos puedo comparar aquí (ver ejemplos)",
@@ -306,6 +309,7 @@ const ECO_TRANSLATIONS = {
     common: {
       notice: "💻 Diese Website funktioniert auf einem Computer oder Tablet viel besser (einfacher, URLs zu kopieren und einzufügen) als auf einem Smartphone. Die mobile Nutzung ist noch nicht optimiert, entschuldige die Unannehmlichkeiten.",
       donateLink: "💚 Dieses Projekt unterstützen (spenden)",
+      donateNote: "Ihre Spenden finanzieren die Server und die Datenbank, mit denen die Website wachsen kann (Konten, gespeicherte Daten, neue Funktionen).",
       linkHome: "← Zurück zur Achat Eco-Responsable Startseite",
       linkImages: "← Ich habe ein Bild und suche, wo ich es online kaufen kann",
       linkExemples: "← Ich weiß nicht, welche Art von Artikeln ich hier vergleichen kann (Beispiele ansehen)",
@@ -404,6 +408,7 @@ const ECO_TRANSLATIONS = {
     common: {
       notice: "💻 Questo sito funziona molto meglio su un computer o un tablet (più facile copiare e incollare gli URL) che su un telefono. L'uso mobile non è ancora ottimizzato, scusa per l'inconveniente.",
       donateLink: "💚 Sostieni questo progetto (dona)",
+      donateNote: "Le tue donazioni finanziano i server e il database che permetteranno al sito di crescere (account, dati salvati, nuove funzioni).",
       linkHome: "← Torna alla pagina di Achat Eco-Responsable",
       linkImages: "← Ho un'immagine e cerco dove comprarlo online",
       linkExemples: "← Non so che tipo di articoli posso confrontare qui (vedi esempi)",
@@ -502,6 +507,7 @@ const ECO_TRANSLATIONS = {
     common: {
       notice: "💻 يعمل هذا الموقع بشكل أفضل بكثير على حاسوب أو جهاز لوحي (أسهل لنسخ ولصق الروابط) مقارنة بالهاتف. لم يتم بعد تحسين الاستخدام على الهاتف المحمول، نعتذر عن الإزعاج.",
       donateLink: "💚 دعم هذا المشروع (تبرّع)",
+      donateNote: "تبرعاتكم تموّل الخوادم وقاعدة البيانات التي ستسمح للموقع بالنمو (حسابات، حفظ البيانات، ميزات جديدة).",
       linkHome: "← العودة إلى صفحة Achat Eco-Responsable",
       linkImages: "← لدي صورة وأبحث عن أماكن شرائه عبر الإنترنت",
       linkExemples: "← لا أعرف أي نوع من المنتجات يمكنني مقارنته هنا (شاهد أمثلة)",
@@ -600,6 +606,7 @@ const ECO_TRANSLATIONS = {
     common: {
       notice: "💻 本网站在电脑或平板电脑上使用效果远优于手机（更方便复制粘贴网址）。移动端体验尚未优化，敬请谅解。",
       donateLink: "💚 支持本项目（捐赠）",
+      donateNote: "您的捐款将用于服务器和数据库，让网站不断发展（账户、数据保存、新功能）。",
       linkHome: "← 返回 Achat Eco-Responsable 首页",
       linkImages: "← 我有一张图片，想找在线购买的地方",
       linkExemples: "← 我不知道这里可以比较哪些类型的商品（查看示例）",
