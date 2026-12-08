@@ -1217,6 +1217,12 @@ def robots():
     return Response(contenu_reponse, mimetype="text/plain")
 
 
+@app.get("/google0b9bfb7bf86f3211.html")
+def google_verification():
+    """Prouve à Google Search Console que le site nous appartient (à laisser en place)."""
+    return render_template("google0b9bfb7bf86f3211.html")
+
+
 @app.get("/sitemap.xml")
 def sitemap():
     """Liste des pages du site, pour aider Google/Bing à toutes les découvrir."""
