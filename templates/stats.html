@@ -19,6 +19,22 @@
     .kpi-tile{background:var(--card);border:1px solid #1f2937;border-radius:14px;padding:16px}
     .kpi-tile .kpi-value{font-size:1.8rem;font-weight:800;color:var(--brand)}
     .kpi-tile .kpi-label{color:var(--muted);font-size:.85rem;margin-top:4px}
+    .trend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+    .trend h3{margin:0 0 10px;font-size:1rem}
+    .trend .max{color:var(--muted);font-size:.8rem}
+    .bars{display:flex;align-items:stretch;height:130px;border-bottom:1px solid #374151}
+    .bar{flex:1;display:flex;align-items:flex-end;padding:0 1px;position:relative;outline:none}
+    .bar i{display:block;width:100%;background:var(--brand);border-radius:4px 4px 0 0}
+    .bar:hover,.bar:focus{background:#1f2937}
+    .bar span{
+      display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);z-index:1;
+      background:#0a0f1a;border:1px solid #374151;border-radius:8px;padding:4px 8px;font-size:.8rem;white-space:nowrap;
+    }
+    .bar:nth-child(-n+8) span{left:0;transform:none}
+    .bar:nth-last-child(-n+8) span{left:auto;right:0;transform:none}
+    .bar:hover span,.bar:focus span{display:block}
+    .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:4px}
+    .trend details{margin-top:10px;color:var(--muted);font-size:.85rem}
   </style>
 </head>
 <body>
@@ -44,9 +60,58 @@
           <div class="kpi-tile"><div class="kpi-value">{{ overview.unique_visitors }}</div><div class="kpi-label">Visiteurs uniques</div></div>
           <div class="kpi-tile"><div class="kpi-value">{{ overview.total_pageviews }}</div><div class="kpi-label">Pages vues</div></div>
           <div class="kpi-tile"><div class="kpi-value">{{ overview.total_submissions }}</div><div class="kpi-label">Articles analysés</div></div>
+          <div class="kpi-tile"><div class="kpi-value">{{ overview.total_comparisons }}</div><div class="kpi-label">Comparaisons réalisées</div></div>
+          <div class="kpi-tile"><div class="kpi-value">{{ overview.avg_products if overview.avg_products is not none else "—" }}</div><div class="kpi-label">Produits par comparaison<br>(moyenne)</div></div>
           <div class="kpi-tile"><div class="kpi-value">{{ overview.conversion_rate }}%</div><div class="kpi-label">Taux de conversion<br>(visiteur → analyse)</div></div>
           <div class="kpi-tile"><div class="kpi-value">{{ overview.countries_reached }}</div><div class="kpi-label">Pays rejoints</div></div>
         </div>
+      </section>
+
+      <section class="stat-section">
+        <h2>📅 Évolution sur 30 jours</h2>
+        <div class="trend-grid">
+          {% for t in trends %}
+            <div class="card trend">
+              <h3>{{ t.title }}</h3>
+              {% if t.total %}
+                <div class="max">Maximum : {{ t.max }} {{ t.unit }} en un jour</div>
+                <div class="bars">
+                  {% for d in t.days %}
+                    <div class="bar" tabindex="0" aria-label="{{ d.date }} : {{ d.count }} {{ t.unit }}"><i style="height:{{ d.height }}%"></i><span>{{ d.date }} : <b>{{ d.count }}</b></span></div>
+                  {% endfor %}
+                </div>
+                <div class="axis"><span>{{ t.days[0].date }}</span><span>{{ t.days[-1].date }}</span></div>
+                <details>
+                  <summary>Voir les chiffres</summary>
+                  <table class="nice-table">
+                    <thead><tr><th>Date (UTC)</th><th>Nombre</th></tr></thead>
+                    <tbody>
+                      {% for d in t.days|reverse if d.count %}<tr><td>{{ d.date }}</td><td>{{ d.count }}</td></tr>{% endfor %}
+                    </tbody>
+                  </table>
+                </details>
+              {% else %}
+                <p class="hint">Rien d'enregistré sur cette période.</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="stat-section">
+        <h2>⚖️ Nombre de produits par comparaison</h2>
+        {% if comparison_sizes %}
+          <div class="table-wrap">
+            <table class="nice-table">
+              <thead><tr><th>Produits comparés</th><th>Comparaisons</th></tr></thead>
+              <tbody>
+                {% for c in comparison_sizes %}<tr><td>{{ c.products }}</td><td>{{ c.count }}</td></tr>{% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="hint">Aucune comparaison enregistrée pour l'instant (ce suivi ne couvre pas les analyses faites avant son ajout).</p>
+        {% endif %}
       </section>
 
       <section class="stat-section">

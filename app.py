@@ -52,7 +52,7 @@ import html
 from w3lib.html import get_base_url
 #------------------------------------------------------------------------------
 # Pour aider l'indexation de la page sur les moteurs de recherches
-from datetime import datetime
+from datetime import datetime, timedelta
 from flask import url_for, Response
 #--------------------------------------------------------------------------------
 
@@ -186,6 +186,12 @@ def initialiser_base_de_donnees_stats():
         ip_hash TEXT, city TEXT, region TEXT, country TEXT, url TEXT, category TEXT,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
     )""")
+    # Une ligne par comparaison réussie, avec le nombre de produits comparés (2 ou plus).
+    connexion.execute("""CREATE TABLE IF NOT EXISTS comparisons (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ip_hash TEXT, product_count INTEGER,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )""")
     # Table utilisée par la fonctionnalité de partage : chaque comparaison
     # qu'un visiteur choisit de partager est sauvegardée ici sous un
     # identifiant court, pour pouvoir être réaffichée via /r/<id>.
@@ -291,6 +297,41 @@ def enregistrer_soumission(url: str, categorie: str) -> None:
         connexion.close()
     except Exception as erreur:
         print(f"[stats] enregistrer_soumission a échoué : {erreur}")
+
+
+def enregistrer_comparaison(nombre_produits: int) -> None:
+    """Ajoute une ligne dans la table 'comparisons' quand au moins 2 produits ont été comparés."""
+    try:
+        connexion = sqlite3.connect(STATS_DB_PATH)
+        connexion.execute(
+            "INSERT INTO comparisons (ip_hash, product_count) VALUES (?,?)",
+            (transformer_ip_en_empreinte(obtenir_ip_du_visiteur()), nombre_produits)
+        )
+        connexion.commit()
+        connexion.close()
+    except Exception as erreur:
+        print(f"[stats] enregistrer_comparaison a échoué : {erreur}")
+
+
+def compter_par_jour(connexion, requete_sql: str, nombre_jours: int = 30) -> Dict[str, Any]:
+    """
+    Prépare un graphique en barres des derniers jours (dates UTC, jours vides inclus).
+    'requete_sql' doit renvoyer les colonnes jour (AAAA-MM-JJ) et n, et accepter
+    la date de début en paramètre.
+    """
+    aujourdhui = datetime.utcnow().date()
+    jours = [(aujourdhui - timedelta(days=i)).isoformat() for i in range(nombre_jours - 1, -1, -1)]
+    comptes = {ligne["jour"]: ligne["n"] for ligne in connexion.execute(requete_sql, (jours[0],))}
+    maximum = max([comptes.get(jour, 0) for jour in jours])
+    return {
+        "total": sum(comptes.get(jour, 0) for jour in jours),
+        "max": maximum,
+        "days": [
+            {"date": jour, "count": comptes.get(jour, 0),
+             "height": round(comptes.get(jour, 0) / maximum * 100, 1) if maximum else 0}
+            for jour in jours
+        ],
+    }
 
 
 # ============================================
@@ -959,6 +1000,9 @@ def api_analyze():
         except Exception as erreur:
             erreurs.append({"url": url, "error": str(erreur)})
 
+    if len(resultats) >= 2:
+        enregistrer_comparaison(len(resultats))
+
     # Classement décroissant (le meilleur score en premier)
     classement = sorted(resultats, key=lambda article: article["eco_score"], reverse=True)
     # Ajoute le rang (1er, 2e, 3e...) à chaque article
@@ -1146,6 +1190,27 @@ def stats_page():
         "SELECT COUNT(DISTINCT country) as n FROM visits WHERE country NOT IN ('Local','Inconnu')"
     ).fetchone()["n"]
 
+    # Évolution sur les 30 derniers jours
+    evolution = [
+        {"title": "Visiteurs uniques par jour", "unit": "visiteur(s)", **compter_par_jour(
+            connexion,
+            "SELECT date(created_at) as jour, COUNT(DISTINCT ip_hash) as n FROM visits "
+            "WHERE date(created_at) >= ? GROUP BY jour")},
+        {"title": "Articles analysés par jour", "unit": "article(s)", **compter_par_jour(
+            connexion,
+            "SELECT date(created_at) as jour, COUNT(*) as n FROM submissions "
+            "WHERE date(created_at) >= ? GROUP BY jour")},
+    ]
+
+    # Comparaisons : combien, et avec combien de produits chacune (2 ou plus)
+    tailles_comparaisons = [
+        {"products": ligne["product_count"], "count": ligne["n"]}
+        for ligne in connexion.execute(
+            "SELECT product_count, COUNT(*) as n FROM comparisons GROUP BY product_count ORDER BY product_count")
+    ]
+    total_comparaisons = sum(taille["count"] for taille in tailles_comparaisons)
+    total_produits_compares = sum(taille["products"] * taille["count"] for taille in tailles_comparaisons)
+
     urls_soumises = [ligne["url"] for ligne in connexion.execute("SELECT url FROM submissions")]
     connexion.close()
 
@@ -1161,6 +1226,8 @@ def stats_page():
         "total_submissions": total_soumissions,
         "conversion_rate": taux_de_conversion,
         "countries_reached": nombre_pays_atteints,
+        "total_comparisons": total_comparaisons,
+        "avg_products": round(total_produits_compares / total_comparaisons, 1) if total_comparaisons else None,
     }
 
     lieux = [
@@ -1175,7 +1242,8 @@ def stats_page():
 
     return render_template(
         "stats.html", authed=True,
-        overview=vue_ensemble, categories=categories, locations=lieux, top_domains=domaines_les_plus_demandes
+        overview=vue_ensemble, categories=categories, locations=lieux, top_domains=domaines_les_plus_demandes,
+        trends=evolution, comparison_sizes=tailles_comparaisons
     )
 
 
