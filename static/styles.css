@@ -3,6 +3,8 @@
 a{color:#60a5fa}
 header.barre{padding:20px;border-bottom:1px solid #1f2937;background:#0b1220}
 header h1{margin:0;}
+header h1 img{vertical-align:middle}
+.logo{height:60px;width:60px;border-radius:10px}
 .container{max-width:940px;margin:20px auto;padding:0 16px}
 h2{margin:18px 0}
 .small{text-align:justify; justify-content:space-between;}
@@ -125,6 +127,10 @@ footer small p {text-align: justify; justify-content:space-between;}
 .lang-btn{background:var(--card);border:1px solid #334155;color:var(--fg);border-radius:999px;font-family:inherit;font-size:.78rem;font-weight:700;padding:5px 11px;cursor:pointer;transition:background .2s, transform .15s}
 .lang-btn:hover{transform:translateY(-1px)}
 .lang-btn.active{background:var(--brand);color:#052e12;border-color:var(--brand)}
-@media (max-width:600px){#langSwitcher{top:6px;right:6px;max-width:150px}.lang-btn{font-size:.72rem;padding:4px 8px}}
 html[dir="rtl"] #langSwitcher{right:auto;left:12px;justify-content:flex-start}
-@media (max-width:600px){html[dir="rtl"] #langSwitcher{left:6px}}
+/* Petits écrans : les langues sur une seule rangée, au-dessus du titre (et non par-dessus) */
+@media (max-width:900px){
+  #langSwitcher, html[dir="rtl"] #langSwitcher{position:absolute;top:10px;left:8px;right:8px;max-width:none;flex-wrap:nowrap;justify-content:center;gap:5px}
+  .lang-btn{font-size:.75rem;padding:5px 8px}
+  body:has(#langSwitcher) header.barre{padding-top:52px}
+}
