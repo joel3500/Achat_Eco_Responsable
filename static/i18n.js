@@ -21,7 +21,7 @@ const ECO_TRANSLATIONS = {
       addBtn: "➕ Ajouter un article",
       removeBtn: "➖ Supprimer le dernier",
       runBtn: "Lancer l'analyse",
-      hintMinUrls: "Ajoute de 2 à 10 URLs de pages des articles.",
+      hintMinUrls: "Ajoute de 2 à 10 URLs de pages des articles (7 analyses par jour au maximum).",
       heroBadge: "🌱 Analyse propulsée par l'IA",
       heroTitle: "Achète mieux.",
       heroTitleAccent: "Pas plus cher, juste plus responsable.",
@@ -40,7 +40,7 @@ const ECO_TRANSLATIONS = {
       js: {
         urlLabel: "URL de l'article", urlPlaceholder: "https://exemple.com/produit",
         analyzing: "Analyse en cours… ⏳", importedMsg: "{n} lien(s) importé(s) depuis la recherche par images.",
-        needTwoUrls: "Ajoute au moins 2 URL.", unknownError: "Erreur inconnue", errorPrefix: "Erreur : ",
+        needTwoUrls: "Ajoute au moins 2 URL.", dailyLimit: "Tu as atteint la limite de 7 analyses par jour. Reviens demain !", unknownError: "Erreur inconnue", errorPrefix: "Erreur : ",
         scoreLabel: "Score global :", rankLabel: "Rang :", openPage: "Ouvrir la page",
         lblMaterials: "Matériaux", lblWater: "Eau (L)", lblEnergy: "Énergie (kWh)", lblCo2e: "CO₂e (kg)",
         lblBiodeg: "Bio-dégradabilité", lblRecyc: "Recyclabilité", lblDurability: "Durabilité/Réparabilité",
@@ -120,7 +120,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — compare the environmental impact",
       h2Compare: "Items to compare", addBtn: "➕ Add an item", removeBtn: "➖ Remove the last one", runBtn: "Run the analysis",
-      hintMinUrls: "Add 2 to 10 product page URLs.",
+      hintMinUrls: "Add 2 to 10 product page URLs (up to 7 analyses per day).",
       heroBadge: "🌱 AI-powered analysis",
       heroTitle: "Buy smarter.",
       heroTitleAccent: "Not pricier, just more responsible.",
@@ -139,7 +139,7 @@ const ECO_TRANSLATIONS = {
       js: {
         urlLabel: "Item URL", urlPlaceholder: "https://example.com/product",
         analyzing: "Analyzing… ⏳", importedMsg: "{n} link(s) imported from the image search.",
-        needTwoUrls: "Add at least 2 URLs.", unknownError: "Unknown error", errorPrefix: "Error: ",
+        needTwoUrls: "Add at least 2 URLs.", dailyLimit: "You've reached the limit of 7 analyses per day. Come back tomorrow!", unknownError: "Unknown error", errorPrefix: "Error: ",
         scoreLabel: "Overall score:", rankLabel: "Rank:", openPage: "Open the page",
         lblMaterials: "Materials", lblWater: "Water (L)", lblEnergy: "Energy (kWh)", lblCo2e: "CO₂e (kg)",
         lblBiodeg: "Biodegradability", lblRecyc: "Recyclability", lblDurability: "Durability/Repairability",
@@ -219,7 +219,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — compara el impacto ambiental",
       h2Compare: "Artículos a comparar", addBtn: "➕ Añadir un artículo", removeBtn: "➖ Eliminar el último", runBtn: "Iniciar el análisis",
-      hintMinUrls: "Añade de 2 a 10 URLs de páginas de artículos.",
+      hintMinUrls: "Añade de 2 a 10 URLs de páginas de artículos (7 análisis al día como máximo).",
       heroBadge: "🌱 Análisis impulsado por IA",
       heroTitle: "Compra mejor.",
       heroTitleAccent: "No más caro, solo más responsable.",
@@ -238,7 +238,7 @@ const ECO_TRANSLATIONS = {
       js: {
         urlLabel: "URL del artículo", urlPlaceholder: "https://ejemplo.com/producto",
         analyzing: "Analizando… ⏳", importedMsg: "{n} enlace(s) importado(s) desde la búsqueda por imágenes.",
-        needTwoUrls: "Añade al menos 2 URLs.", unknownError: "Error desconocido", errorPrefix: "Error: ",
+        needTwoUrls: "Añade al menos 2 URLs.", dailyLimit: "Has alcanzado el límite de 7 análisis por día. ¡Vuelve mañana!", unknownError: "Error desconocido", errorPrefix: "Error: ",
         scoreLabel: "Puntuación global:", rankLabel: "Posición:", openPage: "Abrir la página",
         lblMaterials: "Materiales", lblWater: "Agua (L)", lblEnergy: "Energía (kWh)", lblCo2e: "CO₂e (kg)",
         lblBiodeg: "Biodegradabilidad", lblRecyc: "Reciclabilidad", lblDurability: "Durabilidad/Reparabilidad",
@@ -318,7 +318,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — vergleiche die Umweltauswirkungen",
       h2Compare: "Zu vergleichende Artikel", addBtn: "➕ Artikel hinzufügen", removeBtn: "➖ Letzten entfernen", runBtn: "Analyse starten",
-      hintMinUrls: "Füge 2 bis 10 URLs von Artikelseiten hinzu.",
+      hintMinUrls: "Füge 2 bis 10 URLs von Artikelseiten hinzu (höchstens 7 Analysen pro Tag).",
       heroBadge: "🌱 KI-gestützte Analyse",
       heroTitle: "Klüger einkaufen.",
       heroTitleAccent: "Nicht teurer, nur verantwortungsbewusster.",
@@ -337,7 +337,7 @@ const ECO_TRANSLATIONS = {
       js: {
         urlLabel: "URL des Artikels", urlPlaceholder: "https://beispiel.com/produkt",
         analyzing: "Analyse läuft… ⏳", importedMsg: "{n} Link(s) aus der Bildersuche importiert.",
-        needTwoUrls: "Füge mindestens 2 URLs hinzu.", unknownError: "Unbekannter Fehler", errorPrefix: "Fehler: ",
+        needTwoUrls: "Füge mindestens 2 URLs hinzu.", dailyLimit: "Du hast das Limit von 7 Analysen pro Tag erreicht. Komm morgen wieder!", unknownError: "Unbekannter Fehler", errorPrefix: "Fehler: ",
         scoreLabel: "Gesamtpunktzahl:", rankLabel: "Rang:", openPage: "Seite öffnen",
         lblMaterials: "Materialien", lblWater: "Wasser (L)", lblEnergy: "Energie (kWh)", lblCo2e: "CO₂e (kg)",
         lblBiodeg: "Bioabbaubarkeit", lblRecyc: "Recyclingfähigkeit", lblDurability: "Haltbarkeit/Reparierbarkeit",
@@ -417,7 +417,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — confronta l'impatto ambientale",
       h2Compare: "Articoli da confrontare", addBtn: "➕ Aggiungi un articolo", removeBtn: "➖ Rimuovi l'ultimo", runBtn: "Avvia l'analisi",
-      hintMinUrls: "Aggiungi da 2 a 10 URL di pagine di articoli.",
+      hintMinUrls: "Aggiungi da 2 a 10 URL di pagine di articoli (massimo 7 analisi al giorno).",
       heroBadge: "🌱 Analisi basata sull'IA",
       heroTitle: "Acquista meglio.",
       heroTitleAccent: "Non più caro, solo più responsabile.",
@@ -436,7 +436,7 @@ const ECO_TRANSLATIONS = {
       js: {
         urlLabel: "URL dell'articolo", urlPlaceholder: "https://esempio.com/prodotto",
         analyzing: "Analisi in corso… ⏳", importedMsg: "{n} link importati dalla ricerca per immagini.",
-        needTwoUrls: "Aggiungi almeno 2 URL.", unknownError: "Errore sconosciuto", errorPrefix: "Errore: ",
+        needTwoUrls: "Aggiungi almeno 2 URL.", dailyLimit: "Hai raggiunto il limite di 7 analisi al giorno. Torna domani!", unknownError: "Errore sconosciuto", errorPrefix: "Errore: ",
         scoreLabel: "Punteggio globale:", rankLabel: "Posizione:", openPage: "Apri la pagina",
         lblMaterials: "Materiali", lblWater: "Acqua (L)", lblEnergy: "Energia (kWh)", lblCo2e: "CO₂e (kg)",
         lblBiodeg: "Biodegradabilità", lblRecyc: "Riciclabilità", lblDurability: "Durabilità/Riparabilità",
@@ -516,7 +516,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — قارن الأثر البيئي",
       h2Compare: "المنتجات المراد مقارنتها", addBtn: "➕ إضافة منتج", removeBtn: "➖ حذف الأخير", runBtn: "بدء التحليل",
-      hintMinUrls: "أضف من 2 إلى 10 روابط لصفحات المنتجات.",
+      hintMinUrls: "أضف من 2 إلى 10 روابط لصفحات المنتجات (7 تحليلات يوميًا كحد أقصى).",
       heroBadge: "🌱 تحليل مدعوم بالذكاء الاصطناعي",
       heroTitle: "اشترِ بذكاء أكبر.",
       heroTitleAccent: "ليس أغلى، فقط أكثر مسؤولية.",
@@ -535,7 +535,7 @@ const ECO_TRANSLATIONS = {
       js: {
         urlLabel: "رابط المنتج", urlPlaceholder: "https://exemple.com/produit",
         analyzing: "جارٍ التحليل… ⏳", importedMsg: "تم استيراد {n} رابط (روابط) من البحث بالصور.",
-        needTwoUrls: "أضف رابطين على الأقل.", unknownError: "خطأ غير معروف", errorPrefix: "خطأ: ",
+        needTwoUrls: "أضف رابطين على الأقل.", dailyLimit: "لقد بلغت الحد الأقصى وهو 7 تحليلات في اليوم. عُد غدًا!", unknownError: "خطأ غير معروف", errorPrefix: "خطأ: ",
         scoreLabel: "النتيجة الإجمالية:", rankLabel: "الترتيب:", openPage: "فتح الصفحة",
         lblMaterials: "المواد", lblWater: "الماء (لتر)", lblEnergy: "الطاقة (كيلوواط ساعة)", lblCo2e: "ثاني أكسيد الكربون المكافئ (كغ)",
         lblBiodeg: "قابلية التحلل الحيوي", lblRecyc: "قابلية إعادة التدوير", lblDurability: "المتانة/قابلية الإصلاح",
@@ -615,7 +615,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — 比较环境影响",
       h2Compare: "待比较的商品", addBtn: "➕ 添加一件商品", removeBtn: "➖ 删除最后一项", runBtn: "开始分析",
-      hintMinUrls: "请添加2到10个商品页面的网址。",
+      hintMinUrls: "请添加2到10个商品页面的网址（每天最多分析7次）。",
       heroBadge: "🌱 由人工智能驱动的分析",
       heroTitle: "更聪明地购物。",
       heroTitleAccent: "不是更贵，只是更负责任。",
@@ -634,7 +634,7 @@ const ECO_TRANSLATIONS = {
       js: {
         urlLabel: "商品网址", urlPlaceholder: "https://example.com/product",
         analyzing: "分析中… ⏳", importedMsg: "已从图片搜索导入 {n} 个链接。",
-        needTwoUrls: "请至少添加2个网址。", unknownError: "未知错误", errorPrefix: "错误：",
+        needTwoUrls: "请至少添加2个网址。", dailyLimit: "你今天已达到每天7次分析的上限，请明天再来！", unknownError: "未知错误", errorPrefix: "错误：",
         scoreLabel: "总分：", rankLabel: "排名：", openPage: "打开页面",
         lblMaterials: "材料", lblWater: "用水量（升）", lblEnergy: "能耗（千瓦时）", lblCo2e: "二氧化碳当量（千克）",
         lblBiodeg: "可生物降解性", lblRecyc: "可回收性", lblDurability: "耐用性/可维修性",

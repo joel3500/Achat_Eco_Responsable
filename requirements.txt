@@ -11,3 +11,4 @@ html-text
 gunicorn
 flask-compress
 google-cloud-vision
+tzdata

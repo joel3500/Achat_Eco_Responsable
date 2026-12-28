@@ -52,7 +52,8 @@ import html
 from w3lib.html import get_base_url
 #------------------------------------------------------------------------------
 # Pour aider l'indexation de la page sur les moteurs de recherches
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from flask import url_for, Response
 #--------------------------------------------------------------------------------
 
@@ -110,6 +111,10 @@ GOOGLE_CSE_ID  = os.getenv("GOOGLE_CSE_ID")    # identifiant du moteur de recher
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
 # Nombre maximal d'URLs par analyse : chaque URL coûte un appel à l'IA.
 MAX_URLS_PAR_ANALYSE = 10
+# Nombre maximal d'analyses par visiteur et par jour (heure du Québec).
+# L'administrateur connecté à /stats n'a pas de limite.
+MAX_ANALYSES_PAR_JOUR = 7
+FUSEAU_QUEBEC = ZoneInfo("America/Toronto")
 STATS_DB_PATH = os.getenv("STATS_DB_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "stats.db"))
 
 # -----------------------------------------------------------------------------#
@@ -194,6 +199,13 @@ def initialiser_base_de_donnees_stats():
         ip_hash TEXT, product_count INTEGER,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
     )""")
+    # Une ligne par analyse acceptée : sert à la limite quotidienne par visiteur.
+    connexion.execute("""CREATE TABLE IF NOT EXISTS analysis_requests (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ip_hash TEXT, kind TEXT,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )""")
+    connexion.execute("CREATE INDEX IF NOT EXISTS idx_analysis_requests ON analysis_requests (ip_hash, created_at)")
     # Table utilisée par la fonctionnalité de partage : chaque comparaison
     # qu'un visiteur choisit de partager est sauvegardée ici sous un
     # identifiant court, pour pouvoir être réaffichée via /r/<id>.
@@ -313,6 +325,46 @@ def enregistrer_comparaison(nombre_produits: int) -> None:
         connexion.close()
     except Exception as erreur:
         print(f"[stats] enregistrer_comparaison a échoué : {erreur}")
+
+
+def reserver_une_analyse(type_analyse: str) -> bool:
+    """
+    Vérifie la limite quotidienne du visiteur et, s'il lui en reste, compte
+    cette analyse. Renvoie False si la limite du jour est déjà atteinte.
+    La journée commence à minuit, heure du Québec.
+    """
+    if session.get("is_admin"):
+        return True
+    minuit_quebec = datetime.now(FUSEAU_QUEBEC).replace(hour=0, minute=0, second=0, microsecond=0)
+    debut_du_jour_utc = minuit_quebec.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    empreinte = transformer_ip_en_empreinte(obtenir_ip_du_visiteur())
+    try:
+        connexion = sqlite3.connect(STATS_DB_PATH, timeout=10)
+        # "BEGIN IMMEDIATE" verrouille la base le temps de compter puis d'ajouter :
+        # deux analyses lancées en même temps ne peuvent pas dépasser la limite.
+        connexion.execute("BEGIN IMMEDIATE")
+        deja_faites = connexion.execute(
+            "SELECT COUNT(*) FROM analysis_requests WHERE ip_hash = ? AND created_at >= ?",
+            (empreinte, debut_du_jour_utc)
+        ).fetchone()[0]
+        if deja_faites >= MAX_ANALYSES_PAR_JOUR:
+            connexion.rollback()
+            connexion.close()
+            return False
+        connexion.execute("INSERT INTO analysis_requests (ip_hash, kind) VALUES (?, ?)", (empreinte, type_analyse))
+        connexion.commit()
+        connexion.close()
+    except Exception as erreur:
+        print(f"[limite] reserver_une_analyse a échoué : {erreur}")  # en cas de panne de la base, on laisse passer
+    return True
+
+
+def reponse_limite_atteinte():
+    """Réponse envoyée quand un visiteur a utilisé toutes ses analyses du jour."""
+    return jsonify({
+        "error": f"Limite de {MAX_ANALYSES_PAR_JOUR} analyses par jour atteinte. Réessaie demain.",
+        "code": "daily_limit",
+    }), 429
 
 
 def compter_par_jour(connexion, requete_sql: str, nombre_jours: int = 30) -> Dict[str, Any]:
@@ -982,6 +1034,8 @@ def api_analyze():
         return jsonify({"error": "Veuillez fournir au moins 2 URL."}), 400
     if len(urls) > MAX_URLS_PAR_ANALYSE:
         return jsonify({"error": f"Maximum {MAX_URLS_PAR_ANALYSE} URL par analyse."}), 400
+    if not reserver_une_analyse("comparaison"):
+        return reponse_limite_atteinte()
 
     resultats = []
     erreurs = []
@@ -1036,6 +1090,8 @@ def api_analyze_one():
     url = (donnees_requete.get("url") or "").strip()
     if not url:
         return jsonify({"error": "URL manquante."}), 400
+    if not reserver_une_analyse("extension"):
+        return reponse_limite_atteinte()
 
     try:
         contenu_page = smart_fetch(url)
