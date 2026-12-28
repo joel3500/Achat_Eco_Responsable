@@ -108,6 +108,8 @@ GOOGLE_CSE_ID  = os.getenv("GOOGLE_CSE_ID")    # identifiant du moteur de recher
 
 # ---- Admin / stats -------------------------------------------------------#
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
+# Nombre maximal d'URLs par analyse : chaque URL coûte un appel à l'IA.
+MAX_URLS_PAR_ANALYSE = 10
 STATS_DB_PATH = os.getenv("STATS_DB_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "stats.db"))
 
 # -----------------------------------------------------------------------------#
@@ -978,6 +980,8 @@ def api_analyze():
     urls: List[str] = [u.strip() for u in donnees_requete.get("urls", []) if u.strip()]
     if len(urls) < 2:
         return jsonify({"error": "Veuillez fournir au moins 2 URL."}), 400
+    if len(urls) > MAX_URLS_PAR_ANALYSE:
+        return jsonify({"error": f"Maximum {MAX_URLS_PAR_ANALYSE} URL par analyse."}), 400
 
     resultats = []
     erreurs = []

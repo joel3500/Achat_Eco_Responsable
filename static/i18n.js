@@ -21,7 +21,7 @@ const ECO_TRANSLATIONS = {
       addBtn: "➕ Ajouter un article",
       removeBtn: "➖ Supprimer le dernier",
       runBtn: "Lancer l'analyse",
-      hintMinUrls: "Ajoute au minimum 2 URLs de pages des articles.",
+      hintMinUrls: "Ajoute de 2 à 10 URLs de pages des articles.",
       heroBadge: "🌱 Analyse propulsée par l'IA",
       heroTitle: "Achète mieux.",
       heroTitleAccent: "Pas plus cher, juste plus responsable.",
@@ -120,7 +120,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — compare the environmental impact",
       h2Compare: "Items to compare", addBtn: "➕ Add an item", removeBtn: "➖ Remove the last one", runBtn: "Run the analysis",
-      hintMinUrls: "Add at least 2 product page URLs.",
+      hintMinUrls: "Add 2 to 10 product page URLs.",
       heroBadge: "🌱 AI-powered analysis",
       heroTitle: "Buy smarter.",
       heroTitleAccent: "Not pricier, just more responsible.",
@@ -219,7 +219,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — compara el impacto ambiental",
       h2Compare: "Artículos a comparar", addBtn: "➕ Añadir un artículo", removeBtn: "➖ Eliminar el último", runBtn: "Iniciar el análisis",
-      hintMinUrls: "Añade al menos 2 URLs de páginas de artículos.",
+      hintMinUrls: "Añade de 2 a 10 URLs de páginas de artículos.",
       heroBadge: "🌱 Análisis impulsado por IA",
       heroTitle: "Compra mejor.",
       heroTitleAccent: "No más caro, solo más responsable.",
@@ -318,7 +318,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — vergleiche die Umweltauswirkungen",
       h2Compare: "Zu vergleichende Artikel", addBtn: "➕ Artikel hinzufügen", removeBtn: "➖ Letzten entfernen", runBtn: "Analyse starten",
-      hintMinUrls: "Füge mindestens 2 URLs von Artikelseiten hinzu.",
+      hintMinUrls: "Füge 2 bis 10 URLs von Artikelseiten hinzu.",
       heroBadge: "🌱 KI-gestützte Analyse",
       heroTitle: "Klüger einkaufen.",
       heroTitleAccent: "Nicht teurer, nur verantwortungsbewusster.",
@@ -417,7 +417,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — confronta l'impatto ambientale",
       h2Compare: "Articoli da confrontare", addBtn: "➕ Aggiungi un articolo", removeBtn: "➖ Rimuovi l'ultimo", runBtn: "Avvia l'analisi",
-      hintMinUrls: "Aggiungi almeno 2 URL di pagine di articoli.",
+      hintMinUrls: "Aggiungi da 2 a 10 URL di pagine di articoli.",
       heroBadge: "🌱 Analisi basata sull'IA",
       heroTitle: "Acquista meglio.",
       heroTitleAccent: "Non più caro, solo più responsabile.",
@@ -516,7 +516,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — قارن الأثر البيئي",
       h2Compare: "المنتجات المراد مقارنتها", addBtn: "➕ إضافة منتج", removeBtn: "➖ حذف الأخير", runBtn: "بدء التحليل",
-      hintMinUrls: "أضف رابطين على الأقل لصفحات المنتجات.",
+      hintMinUrls: "أضف من 2 إلى 10 روابط لصفحات المنتجات.",
       heroBadge: "🌱 تحليل مدعوم بالذكاء الاصطناعي",
       heroTitle: "اشترِ بذكاء أكبر.",
       heroTitleAccent: "ليس أغلى، فقط أكثر مسؤولية.",
@@ -615,7 +615,7 @@ const ECO_TRANSLATIONS = {
     index: {
       title: "Achat Éco-Responsable — 比较环境影响",
       h2Compare: "待比较的商品", addBtn: "➕ 添加一件商品", removeBtn: "➖ 删除最后一项", runBtn: "开始分析",
-      hintMinUrls: "请至少添加2个商品页面的网址。",
+      hintMinUrls: "请添加2到10个商品页面的网址。",
       heroBadge: "🌱 由人工智能驱动的分析",
       heroTitle: "更聪明地购物。",
       heroTitleAccent: "不是更贵，只是更负责任。",

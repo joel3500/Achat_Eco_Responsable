@@ -111,7 +111,7 @@
               <button id="removeBtn" class="btn ghost">➖ Supprimer le dernier</button>
               <button id="runBtn" class="btn primary">Lancer l'analyse</button>
             </div>
-            <p class="hint" id="hintMinUrls">Ajoute au minimum 2 URLs de pages des articles.</p>
+            <p class="hint" id="hintMinUrls">Ajoute de 2 à 10 URLs de pages des articles.</p>
             <div id="msg" class="msg"></div>
 
     </section><br><br><br>
@@ -318,13 +318,21 @@
     // 2 champs par défaut
     ensureAtLeast(2);
 
+    const MAX_URLS = 10; // même limite que le serveur (MAX_URLS_PAR_ANALYSE dans app.py)
+    function updateAddBtn() {
+      addBtn.disabled = inputsDiv.children.length >= MAX_URLS;
+    }
+
     addBtn.onclick = () => {
+      if (inputsDiv.children.length >= MAX_URLS) return;
       inputsDiv.appendChild(makeInput(inputsDiv.children.length));
+      updateAddBtn();
     };
 
     removeBtn.onclick = () => {
       const n = inputsDiv.children.length;
       if (n > 2) inputsDiv.removeChild(inputsDiv.lastElementChild);
+      updateAddBtn();
     };
 
     function getUrls() {
@@ -333,7 +341,7 @@
 
     function setBusy(b) {
       runBtn.disabled = b;
-      addBtn.disabled = b;
+      if (b) addBtn.disabled = true; else updateAddBtn();
       removeBtn.disabled = b;
       msg.textContent = b ? t().index.js.analyzing : "";
     }
